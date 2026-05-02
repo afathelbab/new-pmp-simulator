@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/pmp-simulator/static/css/main.06e0a12d.css",
+    "main.js": "/pmp-simulator/static/js/main.1fdec492.js",
+    "static/js/453.bc99f728.chunk.js": "/pmp-simulator/static/js/453.bc99f728.chunk.js",
+    "index.html": "/pmp-simulator/index.html",
+    "main.06e0a12d.css.map": "/pmp-simulator/static/css/main.06e0a12d.css.map",
+    "main.1fdec492.js.map": "/pmp-simulator/static/js/main.1fdec492.js.map",
+    "453.bc99f728.chunk.js.map": "/pmp-simulator/static/js/453.bc99f728.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.06e0a12d.css",
+    "static/js/main.1fdec492.js"
+  ]
+}
