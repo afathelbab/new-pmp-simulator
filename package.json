@@ -30,10 +30,10 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
   },
-  "homepage": "https://afathelbab.github.io/pmp-simulator",
+  "homepage": "https://afathelbab.github.io/new-pmp-simulator",
   "repository": {
     "type": "git",
-    "url": "https://github.com/afathelbab/pmp-simulator.git"
+    "url": "https://github.com/afathelbab/new-pmp-simulator.git"
   },
   "eslintConfig": {
     "extends": [

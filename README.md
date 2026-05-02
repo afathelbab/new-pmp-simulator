@@ -2,7 +2,7 @@
 
 Unofficial **PMP exam-style practice** app: domain quizzes with immediate feedback and a **timed, mixed-domain exam** mode. Not affiliated with PMI; question quality and counts are for study only.
 
-**Live site:** [https://afathelbab.github.io/pmp-simulator](https://afathelbab.github.io/pmp-simulator)
+**Live site:** [https://afathelbab.github.io/new-pmp-simulator](https://afathelbab.github.io/new-pmp-simulator)
 
 ## Features
 
