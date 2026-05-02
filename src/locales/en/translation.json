@@ -1,0 +1,96 @@
+{
+  "welcome": {
+    "title": "Choose language",
+    "subtitle": "Select how you want to use this practice app.",
+    "english": "English",
+    "arabic": "Arabic",
+    "continue": "Continue"
+  },
+  "home": {
+    "title": "PMP practice simulator",
+    "lead": "Unofficial practice questions for study — not affiliated with PMI.",
+    "changeLanguage": "Language",
+    "domainPractice": "Domain practice",
+    "domainPracticeDesc": "Study one category at a time with immediate feedback.",
+    "timedExam": "Timed exam",
+    "timedExamDesc": "Mixed-domain timed quiz — explanations after you submit (informal simulation)."
+  },
+  "practice": {
+    "heading": "Practice by domain",
+    "loading": "Loading categories…",
+    "loadError": "Failed to load categories",
+    "shuffle": "Shuffle question order",
+    "randomizeNames": "Randomize scenario names",
+    "home": "Home",
+    "questionsCount": "{{count}} questions"
+  },
+  "quiz": {
+    "loading": "Loading questions…",
+    "unknownCategory": "Unknown category",
+    "noQuestions": "No questions in this category.",
+    "back": "Back",
+    "backCategories": "Back to categories",
+    "questionProgress": "Question {{current}} of {{total}}",
+    "scoreRunning": "Score: {{correct}}/{{answered}} answered",
+    "next": "Next",
+    "finish": "Finish",
+    "categories": "Categories",
+    "correctShort": "Correct.",
+    "incorrectShort": "Incorrect."
+  },
+  "exam": {
+    "setupTitle": "Timed exam (mixed domains)",
+    "setupIntro": "Questions are drawn uniformly at random from every category in the bank (including packaged full exams). Duration defaults to the ratio {{minutes}} minutes / {{questions}} questions — an informal study aid, not a PMI replica.",
+    "presets": "Quick presets (question count)",
+    "numQuestions": "Number of questions",
+    "timeMinutes": "Time limit (minutes)",
+    "randomizeNames": "Randomize scenario names (same setting as domain practice)",
+    "loading": "Loading…",
+    "loadFailed": "Failed to load manifest",
+    "start": "Start exam",
+    "preparing": "Preparing…",
+    "cancel": "Cancel",
+    "buildFailed": "Could not build exam session",
+    "timer": "Time left: {{time}}",
+    "questionProgress": "Question {{current}} of {{total}}",
+    "previous": "Previous",
+    "flagReview": "Flag for review",
+    "next": "Next",
+    "submit": "Submit exam",
+    "home": "Home"
+  },
+  "results": {
+    "title": "Exam results",
+    "timeExpired": "Time expired — unanswered items count as incorrect.",
+    "score": "Score",
+    "informal": "Informal pass threshold for practice: {{pct}}% — {{status}} threshold (not an official exam prediction).",
+    "atOrAbove": "At or above",
+    "below": "Below",
+    "byDomain": "Performance by domain",
+    "domain": "Domain",
+    "correct": "Correct",
+    "total": "Total",
+    "review": "Review",
+    "reviewIntro": "Explanations are shown for all items you missed (and for any you did not answer).",
+    "perfect": "No incorrect answers on this attempt.",
+    "questionN": "Question {{n}}",
+    "domainLine": "Domain: {{name}}",
+    "yourAnswer": "Your answer: {{a}}. Correct: {{c}}",
+    "none": "(none)",
+    "newExam": "New exam",
+    "domainPractice": "Domain practice",
+    "home": "Home"
+  },
+  "summary": {
+    "title": "Session complete",
+    "scoreLine": "{{label}}: {{correct}} / {{total}} correct ({{pct}}%)",
+    "reviewTitle": "Review incorrect ({{count}})",
+    "yourAnswer": "Your answer: {{a}}. Correct: {{c}}",
+    "perfect": "Perfect score on this run.",
+    "backCategories": "Back to categories",
+    "home": "Home"
+  },
+  "a11y": {
+    "explanation": "Explanation"
+  }
+}

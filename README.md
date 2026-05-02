@@ -1,70 +1,86 @@
-# Getting Started with Create React App
+# PMP Simulator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Unofficial **PMP exam-style practice** app: domain quizzes with immediate feedback and a **timed, mixed-domain exam** mode. Not affiliated with PMI; question quality and counts are for study only.
 
-## Available Scripts
+**Live site:** [https://afathelbab.github.io/pmp-simulator](https://afathelbab.github.io/pmp-simulator)
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Domain practice** — choose a category, optional shuffle, per-question explanations after you answer, session score and review of incorrect items.
+- **Timed exam** — random sample **uniformly across all categories** in the question bank (including bundled full-exam sets). Timer and optional “flag for review”. Explanations appear on the results screen.
+- **Random scenario names** — optional replacement of common first names in stems, choices, and explanations with other names (session-random, consistent within a run). Toggle on the practice and exam setup screens; preference is stored in `localStorage` under `pmp_randomize_names` (default on). Edit the allowlist in `src/constants/personNames.js` as your bank grows.
+- **GitHub Pages–friendly routing** — the app uses **hash URLs** (`#/`, `#/practice`, …) so refreshes work on static hosting.
+- **English / Arabic** — first visit goes to `#/welcome` to pick a language (stored in `localStorage` as `pmp_app_language`). UI strings use i18n; the Arabic **question bank** is generated from English (see below).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Arabic question bank (machine translation)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+There is no hand-authored Arabic bank in the repo. To generate Arabic category JSON and `public/data/manifest-ar.json`:
 
-### `npm test`
+1. Ensure `npm run split-data` has run (or run `npm run build`, which runs `split-data` first).
+2. Run **`npm run translate-quiz-ar`** (requires network; uses `google-translate-api-x`).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+This walks every question, choice, and explanation and can take a long time. Increase spacing between API calls if you hit rate limits: `TRANSLATE_DELAY_MS=300 npm run translate-quiz-ar`.
 
-### `npm run build`
+**Disclaimer:** Output is **machine-translated**. Verify critical wording for exam study; acronyms (e.g. “PM”) may be imperfect.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+If `manifest-ar.json` or Arabic files are missing, the app falls back to the English manifest and categories when Arabic is selected.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Run locally
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+npm start
+```
 
-### `npm run eject`
+Open [http://localhost:3000](http://localhost:3000).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Build & deploy
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm run build
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Deploy the `build/` folder to any static host. For GitHub Pages (already configured in `package.json`):
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm run deploy
+```
 
-## Learn More
+Requires `homepage` and `gh-pages` (see `package.json`).
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Question data workflow
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Source JSON lives at `src/data/quiz-data.json`. Category files under `public/data/categories/` and `public/data/manifest.json` are **generated** so the browser loads questions on demand (smaller JS bundle).
 
-### Code Splitting
+Regenerate splits after editing the source file:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm run split-data
+```
 
-### Analyzing the Bundle Size
+`npm run build` runs `split-data` automatically (`prebuild`).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Duplicate question text within the same category is listed in **DUPLICATES.md** (generated by the split script).
 
-### Making a Progressive Web App
+## Informal pass threshold
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Timed exam results compare your percentage to an **informal** practice threshold (`INFORMAL_PASS_PERCENT` in `src/constants/examConfig.js`). PMI does not publish a fixed passing score; treat this as motivation only.
 
-### Advanced Configuration
+## Scripts
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+| Script          | Description                                      |
+|-----------------|--------------------------------------------------|
+| `npm start`     | Dev server                                       |
+| `npm run build` | Production build (runs `split-data` first)       |
+| `npm test`      | Tests                                            |
+| `npm run split-data` | Regenerate `public/data/*` from source JSON |
+| `npm run translate-quiz-ar` | Generate Arabic `public/data/ar/**` + `manifest-ar.json` (network) |
+| `npm run deploy`| Build + publish to `gh-pages` branch             |
 
-### Deployment
+## Tech stack
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Create React App (React 19), React Router (hash router), client-side fetch for JSON under `public/data/`.
 
-### `npm run build` fails to minify
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Add a license file if you redistribute; this README does not imply any license on PMI materials.
